@@ -1,0 +1,32 @@
+[build-system]
+requires = ["uv_build~=0.11.0"]
+build-backend = "uv_build"
+
+[project]
+name = "charz-input"
+version = "0.1.0"
+description = "Versitile input interfaces, for keyboard and console"
+authors = [
+    { name = "Havsalt", email = "77575424+Havsalt@users.noreply.github.com" }
+]
+readme = "README.md"
+license = "MIT"
+license-files = ["LICEN[CS]E*"]
+requires-python = ">=3.10"
+dependencies = [
+    "keyboard~=0.13.5",
+    "linflex~=0.3.3",
+    "pygame~=2.6",
+]
+
+[dependency-groups]
+dev = [
+    "ruff~=0.15",
+]
+
+[project.urls]
+Homepage = "https://github.com/havsalt/charz-input"
+Repository = "https://github.com/havsalt/charz-input"
+Documentation = "https://github.com/havsalt/charz-input#Docs.md"
+Issues = "https://github.com/havsalt/charz-input/issues"
+Changelog = "https://github.com/havsalt/charz-input/blob/main/CHANGELOG.md"

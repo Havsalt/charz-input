@@ -1,0 +1,116 @@
+from __future__ import annotations
+
+from enum import Enum, auto
+from collections.abc import Mapping
+from typing import assert_never, get_args
+
+import pygame
+
+from ._abstract import AbstractInput
+
+
+type Positive[N: (int, float, complex)] = N
+type Percent = int
+"""Example: `x: Percent = 10`, meaning _10%_. When computing: `result = x / 100`"""
+
+
+class Controller[Action: Enum](AbstractInput[Action]):
+    """[`Controller`] implementation for [`Input`] handler."""
+
+    type DeviceID = int
+    type Button = int
+    type Axis = int
+    type ActionBinds = Mapping[Action, Controller.Button | Controller.Trigger]
+
+    # Can be defined in subclass definition
+    default_action_binds: ActionBinds  # ClassVar
+
+    class Trigger:
+        class Limit(Enum):
+            POSITIVE = auto()
+            NEGATIVE = auto()
+
+        def __init__(
+            self,
+            axis: Controller.Axis,
+            limit: Controller.Trigger.Limit | None = None,
+            deadzone: Positive[Percent] = 10,
+        ) -> None:
+            if deadzone <= 0:
+                raise ValueError(f"Argument 'deadzone' <= 0, got {deadzone}")
+
+            if not pygame.display.get_init():
+                pygame.display.init()
+            if not pygame.joystick.get_init():
+                pygame.joystick.init()
+
+            self.axis = axis
+            self.limit = limit
+            self.deadzone = deadzone
+
+    def __init__(
+        self,
+        action_binds: Controller.ActionBinds | None = None,
+        device_id: Controller.DeviceID | None = None,
+    ) -> None:
+        if device_id is not None:
+            self._joystick = pygame.joystick.Joystick(device_id)
+        else:  # Attempt to connect to the next available controller
+            # NOTE: This branch _might_ be redundant, and param `device_id` should be required
+            for attempt_id in range(pygame.joystick.get_count()):
+                try:
+                    joystick = pygame.joystick.Joystick(attempt_id)
+                except pygame.error:
+                    continue
+                self._joystick = joystick
+                break
+            else:  # nobreak
+                raise ValueError("Could not automatically find an available controller")
+        self._action_states = dict[Action, bool]()
+        self._last_action_states = dict[Action, bool]()
+
+        default_binds: Controller.ActionBinds = getattr(
+            self, "default_action_binds", {}
+        )
+        final_binds = dict(default_binds)  # Prevent mutable reference
+        override_binds = action_binds or {}
+        final_binds.update(override_binds)
+        self._action_binds: Controller.ActionBinds = final_binds
+
+    def capture_states(self) -> None:
+        """NOTE: Requires `pygame.event.pump` to be called **before**"""
+        # Ensure all actions are mapped.
+        # If instantiated with `handler = Controller[MyAction]()`,
+        # then `MyAction` will be available at runtime
+        if (orig_class := getattr(self, "__orig_class__", None)) is not None:
+            action_enum = get_args(orig_class)[0]
+            assert all(map(self._action_binds.__contains__, action_enum)), (
+                "Missing actions"
+            )
+        self._last_action_states = self._action_states
+        self._action_states = {
+            action: self.is_action_pressed(action) for action in self._action_binds
+        }
+
+    def is_action_pressed(self, action: Action) -> bool:
+        trigger = self._action_binds[action]
+
+        if not isinstance(trigger, Controller.Trigger):
+            return self._joystick.get_button(trigger)
+
+        strength = self._joystick.get_axis(trigger.axis)
+        match trigger.limit:
+            case Controller.Trigger.Limit.POSITIVE:
+                return strength > trigger.deadzone / 100
+            case Controller.Trigger.Limit.NEGATIVE:
+                return strength < -trigger.deadzone / 100
+            case None:
+                return abs(strength) > trigger.deadzone / 100
+            case _:
+                assert_never(trigger.limit)
+
+    def is_action_just_pressed(self, action: Action) -> bool:
+        return (  # fmt: off
+            not self._last_action_states.get(action, True)
+            and self.is_action_pressed(action)
+        )  # fmt: on
