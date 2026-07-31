@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from enum import Enum
 from collections.abc import Mapping
+from enum import Enum
 from typing import get_args
 
 import keyboard
@@ -54,12 +54,12 @@ class Keyboard[Action: Enum](AbstractInput[Action]):
         if isinstance(trigger, str):
             keys = trigger.format(modifier=self._modifier_key)
             return keyboard.is_pressed(keys)
-        else:
-            # Single or multiple scancode list
-            return keyboard.is_pressed(trigger)
+        # Single scancode or list of scancodes
+        return keyboard.is_pressed(trigger)
 
     def is_action_just_pressed(self, action: Action) -> bool:
         return (  # fmt: off
             not self._last_action_states.get(action, True)
             and self.is_action_pressed(action)
-        )  # fmt: on
+        )
+        # fmt: on

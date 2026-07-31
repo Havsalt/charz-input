@@ -3,6 +3,8 @@ dev.py
 dev[0-9].py
 Todo.md
 
+docs/api
+
 # personal settings
 .vscode/
 
@@ -13,6 +15,9 @@ build/
 dist/
 wheels/
 *.egg-info
+
+# docs
+site/
 
 # venv
 .venv

@@ -1,6 +1,6 @@
 # Charz Input
 
-Versitile input interfaces, for keyboard and console.
+Versatile input interfaces, for keyboard and console.
 
 ## Examples
 
@@ -8,6 +8,7 @@ Defining an **Action Enum**, with _all_ possible actions as variants:
 
 ```python
 from enum import Enum, auto
+
 
 class Action(Enum):
     SWITCH_INPUT = auto()
@@ -37,7 +38,7 @@ while True:
         if isinstance(handler, Keyboard):
             handler = Controller({
                 Action.SWITCH_INPUT: pygame.CONTROLLER_BUTTON_A,
-                    Action.MOVE_LEFT: Controller.Trigger(
+                Action.MOVE_LEFT: Controller.Trigger(
                     pygame.CONTROLLER_AXIS_LEFTX,
                     Controller.Trigger.Limit.NEGATIVE,
                 ),
@@ -70,12 +71,14 @@ import charz_input
 
 # ... defined `Action` enum ...
 
+
 class CustomKeyboard(charz_input.Keyboard):
     default_action_binds = {
         Action.SWITCH_INPUT: "Space",
         Action.MOVE_LEFT: "A",
         Action.MOVE_RIGHT: "D",
     }
+
 
 handler = CustomKeyboard[Action]()
 different_handler = CustomKeyboard({

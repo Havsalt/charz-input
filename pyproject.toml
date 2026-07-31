@@ -1,18 +1,31 @@
 [build-system]
-requires = ["uv_build~=0.11.0"]
+requires = ["uv_build~=0.12.0"]
 build-backend = "uv_build"
 
 [project]
 name = "charz-input"
-version = "0.1.0"
-description = "Versitile input interfaces, for keyboard and console"
+version = "0.1.1"
+description = "Versatile input interfaces, for keyboard and console"
 authors = [
     { name = "Havsalt", email = "77575424+Havsalt@users.noreply.github.com" }
 ]
 readme = "README.md"
 license = "MIT"
 license-files = ["LICEN[CS]E*"]
-requires-python = ">=3.10"
+keywords = ["input", "keyboard", "console", "interface", "terminal", "pygame"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: Software Development :: User Interfaces",
+    "Typing :: Typed",
+]
+requires-python = ">=3.12"
 dependencies = [
     "keyboard~=0.13.5",
     "linflex~=0.3.3",
@@ -21,12 +34,21 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "ruff~=0.15",
+    "ty==0.0.65",
+    "ruff~=0.16.0",
+    "pytest~=9.1",
+    "tox~=4.58",
+    "tox-uv~=1.36",
+]
+docs = [
+    "zensical==0.0.52",
+    "pydoc-markdown~=4.8",
+    "pydoc-markdown-havsalt~=0.1.3",
 ]
 
 [project.urls]
 Homepage = "https://github.com/havsalt/charz-input"
 Repository = "https://github.com/havsalt/charz-input"
-Documentation = "https://github.com/havsalt/charz-input#Docs.md"
+Documentation = "https://havsalt.github.io/charz-input"
 Issues = "https://github.com/havsalt/charz-input/issues"
 Changelog = "https://github.com/havsalt/charz-input/blob/main/CHANGELOG.md"

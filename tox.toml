@@ -1,0 +1,23 @@
+requires = ["tox~=4.58", "tox-uv~=1.36"]
+env_list = ["lint", "type", "3.12", "3.13"]
+
+[env_run_base]
+description = "Run tests"
+dependency_groups = ["dev"]
+commands = [
+    ["pytest", { replace = "posargs", default = ["tests"], extend = true }]
+]
+
+[env.lint]
+description = "Run code linters and formatters"
+skip_install = true
+commands = [
+    ["ruff", "check", "."],
+    ["ruff", "format", "--check", "."]
+]
+
+[env.type]
+description = "Run static type analysis"
+commands = [
+    ["ty", "check", ".", "--python", ".venv"]
+]

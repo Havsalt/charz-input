@@ -1,13 +1,12 @@
 from __future__ import annotations
 
-from enum import Enum, auto
 from collections.abc import Mapping
+from enum import Enum, auto
 from typing import assert_never, get_args
 
 import pygame
 
 from ._abstract import AbstractInput
-
 
 type Positive[N: (int, float, complex)] = N
 type Percent = int
@@ -56,7 +55,8 @@ class Controller[Action: Enum](AbstractInput[Action]):
         if device_id is not None:
             self._joystick = pygame.joystick.Joystick(device_id)
         else:  # Attempt to connect to the next available controller
-            # NOTE: This branch _might_ be redundant, and param `device_id` should be required
+            # NOTE: This branch _might_ be redundant,
+            #       and param `device_id` should be required
             for attempt_id in range(pygame.joystick.get_count()):
                 try:
                     joystick = pygame.joystick.Joystick(attempt_id)
@@ -70,7 +70,9 @@ class Controller[Action: Enum](AbstractInput[Action]):
         self._last_action_states = dict[Action, bool]()
 
         default_binds: Controller.ActionBinds = getattr(
-            self, "default_action_binds", {}
+            self,
+            "default_action_binds",
+            {},
         )
         final_binds = dict(default_binds)  # Prevent mutable reference
         override_binds = action_binds or {}
@@ -78,10 +80,15 @@ class Controller[Action: Enum](AbstractInput[Action]):
         self._action_binds: Controller.ActionBinds = final_binds
 
     def capture_states(self) -> None:
-        """NOTE: Requires `pygame.event.pump` to be called **before**"""
-        # Ensure all actions are mapped.
-        # If instantiated with `handler = Controller[MyAction]()`,
-        # then `MyAction` will be available at runtime
+        """Capture all action state.
+
+        If instantiated with `handler = Controller[MyAction]()`,
+        then `MyAction` will be available at runtime.
+        Therefore, by calling this method,
+        all actions are ensured they map correctly from an action variant to its state.
+
+        `NOTE` Requires `pygame.event.pump` to be called **before** `capture_states`.
+        """
         if (orig_class := getattr(self, "__orig_class__", None)) is not None:
             action_enum = get_args(orig_class)[0]
             assert all(map(self._action_binds.__contains__, action_enum)), (
@@ -113,4 +120,5 @@ class Controller[Action: Enum](AbstractInput[Action]):
         return (  # fmt: off
             not self._last_action_states.get(action, True)
             and self.is_action_pressed(action)
-        )  # fmt: on
+        )
+        # fmt: on

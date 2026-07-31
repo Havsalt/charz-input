@@ -1,0 +1,38 @@
+line-length = 88
+
+# For reading experimental "rule-name instead of rule-code"
+# TODO: Disable `preview` when human-readable codes are default
+preview = true
+
+[lint.pydocstyle]
+convention = "google"
+
+[lint]
+select = ["ALL"]
+
+ignore = [
+    "print",
+    "assert",
+    "line-contains-todo",  # Rome wasn't built in one commit
+    "missing-todo-author",
+    "missing-todo-link",
+    "missing-copyright-notice",
+    "missing-trailing-comma",  # Reduntant, because of the default formatting
+    "meta-class-abc-meta",  # I like to use the metaclass instead
+    # I like theese inline
+    "raise-vanilla-args",
+    "raw-string-in-exception",
+    "f-string-in-exception",
+]
+
+[lint.per-file-ignores]
+"**/__init__.py" = [
+    "missing-blank-line-after-summary",
+    "multi-line-summary-first-line",
+    "missing-terminal-punctuation",
+]
+"tests/**/*.py" = ["ALL"]  # TODO: Only ignore ["S101", "D"] if "D" is supported as human-readable
+"docs/gen_ref_pages.py" = [
+    "implicit-namespace-package",
+    "undocumented-public-function",
+]

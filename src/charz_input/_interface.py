@@ -1,14 +1,15 @@
 from __future__ import annotations
 
 from enum import Enum
-from typing import Protocol
+from typing import TYPE_CHECKING, Protocol
 
-from linflex import Vec2
+if TYPE_CHECKING:
+    from linflex import Vec2
 
 
 class Input[Action: Enum](Protocol):
     """Protocol for implementing input handlers.
-    
+
     Implementations of [`Input`] are used as input handlers,
     which then can be **swapped at runtime**.
 

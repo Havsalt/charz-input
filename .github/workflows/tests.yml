@@ -1,0 +1,29 @@
+name: Tests
+
+on:
+  - push
+  - pull_request
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: true
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+
+    env:
+      UV_LINK_MODE: "copy"
+
+    steps:
+    - uses: actions/checkout@v7
+
+    - name: Install uv
+      uses: astral-sh/setup-uv@v9.0.0
+      with:
+        enable-cache: true
+        version: "latest"  # uv version
+
+    - name: Test with tox
+      run: |  # tox runs every Python environment provided by `tox.ini`
+        uv run --frozen tox --fail-fast

@@ -1,10 +1,10 @@
-from abc import ABCMeta, abstractmethod
+from abc import ABC, abstractmethod
 from enum import Enum
 
 from linflex import Vec2
 
 
-class AbstractInput[Action: Enum](metaclass=ABCMeta):
+class AbstractInput[Action: Enum](ABC):
     """Abstract base class for [`Input`] implementations.
 
     Inheriting from [`AbstractInput`] was chosen over `Protocol`,
@@ -23,9 +23,14 @@ class AbstractInput[Action: Enum](metaclass=ABCMeta):
 
     @abstractmethod
     def capture_states(self) -> None:
-        """Capture press state of all `Action` variants, used for monitoring changes over time.
+        """Capture press state of all `Action` variants.
 
-        Should be called at the start of the frame, **before** actions are checked for.
+        Used for monitoring changes over time.
+
+        !!! tip "Technical"
+
+            Should be called at the start of the frame,
+            **before** actions are checked for.
         """
 
     @abstractmethod
