@@ -11,7 +11,7 @@ from pydoc_markdown.interfaces import Context
 from pydoc_markdown_havsalt import RuffMarkdownRenderer
 
 type Ident = str
-type MemberType = Variable | Function | Class | Indirection
+type MemberType = Module | Variable | Function | Class | Indirection
 
 
 PROJECT_TITLE = "Charz Input"
@@ -59,7 +59,7 @@ def get_public_members(
         member_ident = member.name.rsplit(".", maxsplit=1)[-1]
         if member_ident in public_idents:
             # TODO: Don't just ban `Indirection`, but make it match worse than direct
-            if not isinstance(member, Indirection):
+            if isinstance(member, Indirection):
                 continue
             public_members[member_ident] = member
     return public_members
