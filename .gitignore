@@ -3,7 +3,9 @@ dev.py
 dev[0-9].py
 Todo.md
 
-docs/api
+# auto-generated
+docs/api/
+docs/index.md
 
 # personal settings
 .vscode/
