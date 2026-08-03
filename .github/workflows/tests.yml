@@ -25,5 +25,7 @@ jobs:
         version: "latest"  # uv version
 
     - name: Test with tox
-      run: |  # tox runs every Python environment provided by `tox.ini`
-        uv run --frozen tox --fail-fast
+      # tox runs every Python environment provided by `tox.ini`
+      # NOTE: tox's environments handle installing their dependencies
+      run: |  
+        uv run --locked --only-group test tox --fail-fast

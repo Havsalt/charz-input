@@ -3,7 +3,7 @@ env_list = ["lint", "type", "3.12", "3.13"]
 
 [env_run_base]
 description = "Run tests"
-dependency_groups = ["dev"]
+dependency_groups = ["test"]
 commands = [
     ["pytest", { replace = "posargs", default = ["tests"], extend = true }]
 ]

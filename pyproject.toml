@@ -33,12 +33,16 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    { include-group = "test" },
+    { include-group = "docs" },
+    "commitizen",  # Use custom version until v5 with overrides
+]
+test = [
     "ty==0.0.65",
     "ruff~=0.16.0",
     "pytest~=9.1",
     "tox~=4.58",
     "tox-uv~=1.36",
-    "commitizen",  # Use custom version until v5 with overrides
 ]
 docs = [
     "zensical==0.0.52",
