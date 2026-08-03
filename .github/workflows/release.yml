@@ -1,0 +1,38 @@
+name: Release on GitHub  # From tag
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    env:
+      UV_LINK_MODE: "copy"
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v9.0.0
+        with:
+          enable-cache: true
+          version: "latest"  # uv version
+
+      - name: Sync dependencies
+        run: |
+          uv sync --locked --no-dev
+
+      - name: Build
+        run: |
+          uv build --clear
+
+      - name: Release
+        uses: ncipollo/release-action@v1
+        with:
+          artifacts: "dist/*"
