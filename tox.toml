@@ -19,5 +19,5 @@ commands = [
 [env.type]
 description = "Run static type analysis"
 commands = [
-    ["ty", "check", ".", "--python", ".venv"]
+    ["ty", "check", ".", "--output-format", "concise"]
 ]
