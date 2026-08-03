@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "charz-input"
-version = "0.1.1"
+version = "0.1.0"
 description = "Versatile input interfaces, for keyboard and console"
 authors = [
     { name = "Havsalt", email = "77575424+Havsalt@users.noreply.github.com" }
@@ -38,12 +38,16 @@ dev = [
     "pytest~=9.1",
     "tox~=4.58",
     "tox-uv~=1.36",
+    "commitizen",  # Use custom version until v5 with overrides
 ]
 docs = [
     "zensical==0.0.52",
     "pydoc-markdown~=4.8",
     "pydoc-markdown-havsalt~=0.1.3",
 ]
+
+[tool.uv.sources]
+commitizen = { git = "https://github.com/havsalt/commitizen" }
 
 [project.urls]
 Homepage = "https://github.com/havsalt/charz-input"
