@@ -1,3 +1,2 @@
 [src]
 include = ["src", "tests"]
-exclude = ["docs"]
