@@ -1,3 +1,9 @@
+## v0.1.6 (2026-10-25)
+
+### Fix
+
+- **is_action_pressed**: allow unbound action triggers
+
 ## v0.1.5 (2026-08-11)
 
 ## v0.1.4 (2026-08-11)
