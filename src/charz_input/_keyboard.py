@@ -50,10 +50,15 @@ class Keyboard[Action: Enum](AbstractInput[Action]):
         }
 
     def is_action_pressed(self, action: Action) -> bool:
-        trigger = self._action_binds[action]
+        # Extract trigger, that *may* exist
+        if (trigger := self._action_binds.get(action, None)) is None:
+            return False
+
+        # Literal key, named key, or key combination using "+"
         if isinstance(trigger, str):
             keys = trigger.format(modifier=self._modifier_key)
             return keyboard.is_pressed(keys)
+
         # Single scancode or list of scancodes
         return keyboard.is_pressed(trigger)
 

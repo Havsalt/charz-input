@@ -100,7 +100,9 @@ class Controller[Action: Enum](AbstractInput[Action]):
         }
 
     def is_action_pressed(self, action: Action) -> bool:
-        trigger = self._action_binds[action]
+        # Extract trigger, that *may* exist
+        if (trigger := self._action_binds.get(action, None)) is None:
+            return False
 
         if not isinstance(trigger, Controller.Trigger):
             return self._joystick.get_button(trigger)
