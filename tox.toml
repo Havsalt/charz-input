@@ -1,23 +1,23 @@
-requires = ["tox~=4.58", "tox-uv~=1.36"]
-env_list = ["lint", "type", "3.12", "3.13"]
+env_list = ["lint", "type", "3.12", "3.13", "3.14", "3.15"]
 
 [env_run_base]
 description = "Run tests"
+pass_env = ["CI"]  # Since `tox` isolates this, pass it onward
 dependency_groups = ["test"]
 commands = [
-    ["pytest", { replace = "posargs", default = ["tests"], extend = true }]
+    ["pytest", "tests", { replace = "posargs", extend = true } ]
 ]
 
 [env.lint]
 description = "Run code linters and formatters"
 skip_install = true
 commands = [
-    ["ruff", "check", "."],
-    ["ruff", "format", "--check", "."]
+    ["ruff", "check", "--output-format", "github"],
+    ["ruff", "format", "--check", "--output-format", "github"]
 ]
 
 [env.type]
 description = "Run static type analysis"
 commands = [
-    ["ty", "check", ".", "--output-format", "github"]
+    ["ty", "check", "--output-format", "github"]
 ]

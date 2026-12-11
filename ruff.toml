@@ -4,6 +4,12 @@ line-length = 88
 # TODO: Disable `preview` when human-readable codes are default
 preview = true
 
+# Exclude auto-generated and/or handwritten docs
+exclude = [
+    "docs/*",
+    "!docs/gen_ref_pages.py",
+]
+
 [lint.pydocstyle]
 convention = "google"
 
@@ -17,19 +23,19 @@ ignore = [
     "missing-todo-author",
     "missing-todo-link",
     "missing-copyright-notice",
-    "missing-trailing-comma",  # Reduntant, because of the default formatting
+    "missing-trailing-comma",  # Redundant, because of the default formatting
     "meta-class-abc-meta",  # I like to use the metaclass instead
     # I like theese inline
-    "raise-vanilla-args",
-    "raw-string-in-exception",
+    "raise-exception-with-message",
+    "string-literal-in-exception",
     "f-string-in-exception",
 ]
 
 [lint.per-file-ignores]
 "**/__init__.py" = [
-    "missing-blank-line-after-summary",
-    "multi-line-summary-first-line",
-    "missing-terminal-punctuation",
+    "docstring-summary-without-terminal-punctuation",
+    "incorrect-blank-line-after-docstring-summary",
+    "multiline-docstring-summary-on-separate-line",
 ]
 "tests/**/*.py" = ["ALL"]  # TODO: Only ignore ["S101", "D"] if "D" is supported as human-readable
 "docs/gen_ref_pages.py" = [

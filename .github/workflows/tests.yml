@@ -14,19 +14,23 @@ jobs:
         os: [ubuntu-latest, macos-latest, windows-latest]
 
     env:
-      UV_LINK_MODE: "copy"
+      UV_NO_SYNC: true
+      UV_LINK_MODE: copy
 
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
     - name: Install uv
-      uses: astral-sh/setup-uv@v9.0.0
+      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
       with:
         enable-cache: true
-        version: "latest"  # uv version
+        cache-dependency-glob: "uv.lock"
+        version-file: "uv.lock"
+
+    - name: Sync test dependencies
+      run: |
+        uv sync --locked --only-group test
 
     - name: Test with tox
-      # tox runs every Python environment provided by `tox.ini`
-      # NOTE: tox's environments handle installing their dependencies
       run: |  
-        uv run --locked --only-group test tox --fail-fast
+        uv run tox run --fail-fast

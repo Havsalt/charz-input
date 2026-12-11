@@ -1,5 +1,5 @@
 [build-system]
-requires = ["uv_build~=0.12.0"]
+requires = ["uv_build~=0.13.0"]
 build-backend = "uv_build"
 
 [project]
@@ -12,7 +12,10 @@ authors = [
 readme = "README.md"
 license = "MIT"
 license-files = ["LICEN[CS]E*"]
-keywords = ["input", "keyboard", "console", "interface", "terminal", "pygame"]
+keywords = [
+    "input", "keyboard", "console",
+    "interface", "terminal", "pygame",
+]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
@@ -20,6 +23,8 @@ classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Topic :: Software Development :: Libraries",
     "Topic :: Software Development :: User Interfaces",
     "Typing :: Typed",
@@ -38,14 +43,14 @@ dev = [
     "commitizen",  # Use custom version until v5 with overrides
 ]
 test = [
-    "ty==0.0.65",
-    "ruff~=0.16.0",
-    "pytest~=9.1",
-    "tox~=4.58",
-    "tox-uv~=1.36",
+    "ty~=1.3",
+    "ruff~=0.17.0",
+    "pytest~=9.2",
+    "tox~=4.68",
+    "tox-uv~=1.38",
 ]
 docs = [
-    "zensical==0.0.52",
+    "zensical==0.1.4",
     "pydoc-markdown~=4.8",
     "pydoc-markdown-havsalt~=0.1.3",
 ]

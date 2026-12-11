@@ -1,14 +1,10 @@
 name: Deploy Documentation
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: "pages"
@@ -17,48 +13,65 @@ concurrency:
 jobs:
   test:
     uses: ./.github/workflows/tests.yml
+    permissions:
+      contents: read
   
   build:
     needs: test
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
 
     env:
-      UV_LINK_MODE: "copy"
+      UV_NO_SYNC: true
+      UV_LINK_MODE: copy
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v9.0.0
+        id: setup-uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           enable-cache: true
           cache-dependency-glob: "uv.lock"
-          version: "latest"  # uv version
-          # Version from `.python-version` is used
+          version-file: "uv.lock"
+          python-version: "3.15"
 
-      - name: Sync dependencies
-        run: |
-          uv sync --locked --only-group docs
+      - name: Sync docs dependencies
+        run: >
+          uv sync
+            --locked
+            --only-group docs
+            --python ${{ steps.setup-uv.outputs.python-version }}
 
       - name: Create markdown pages
-        run: |
-          uv run --no-sync docs/gen_ref_pages.py
+        run: >
+          uv run docs/gen_ref_pages.py
+            --python ${{ steps.setup-uv.outputs.python-version }}
 
       - name: Build using Zensical
-        run: |
-          uv run --no-sync zensical build --clean --config-file docs/zensical.toml
+        run: >
+          uv run zensical build
+            --clean
+            --config-file docs/zensical.toml
+            --python ${{ steps.setup-uv.outputs.python-version }}
 
-      - name: Setup Pages
+      - name: Configure GitHub Pages
         id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d  # v6.0.0
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9  # v5.0.0
         with:
           path: docs/site/
 
   deploy:
+    permissions:
+      pages: write
+      id-token: write
+
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -67,6 +80,6 @@ jobs:
     needs: build
 
     steps:
-      - name: Deploy to GitHub Pages
+      - name: Deploy GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5.0.1
