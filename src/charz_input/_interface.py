@@ -11,11 +11,12 @@ class Input[Action: Enum](Protocol):
     """Protocol for implementing input handlers.
 
     Implementations of [`Input`] are used as input handlers,
-    which then can be **swapped at runtime**.
+    which can then be **swapped at runtime**.
 
-    Examples:
+    Example
+    -------
     To change the input handler at runtime, start by defining an action enum,
-    along the initial assignment to a concrete impementation:
+    along the initial assignment to an impementation:
 
     ```python
     from enum import Enum, auto

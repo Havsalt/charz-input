@@ -18,7 +18,8 @@ type Percent = int
 class Controller[Action: Enum](AbstractInput[Action]):
     """[`Controller`] implementation for [`Input`] handler.
 
-    Example:
+    Example
+    -------
     [1] Define an enum with all possible actions:
 
     ```python

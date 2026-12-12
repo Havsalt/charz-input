@@ -12,7 +12,8 @@ from ._abstract import AbstractInput
 class Keyboard[Action: Enum](AbstractInput[Action]):
     """[`Keyboard`] implementation for [`Input`] handler.
 
-    Example:
+    Example
+    -------
     [1] Define an enum with all possible actions:
 
     ```python
