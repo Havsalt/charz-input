@@ -40,19 +40,19 @@ jobs:
           python-version: "3.15"
 
       - name: Sync docs dependencies
-        run: >
+        run: >-
           uv sync
             --locked
             --only-group docs
             --python ${{ steps.setup-uv.outputs.python-version }}
 
       - name: Create markdown pages
-        run: >
+        run: >-
           uv run docs/gen_ref_pages.py
             --python ${{ steps.setup-uv.outputs.python-version }}
 
       - name: Build using Zensical
-        run: >
+        run: >-
           uv run zensical build
             --clean
             --config-file docs/zensical.toml
