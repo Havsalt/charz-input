@@ -1,10 +1,10 @@
-from abc import ABC, abstractmethod
+from abc import ABCMeta, abstractmethod
 from enum import Enum
 
 from linflex import Vec2
 
 
-class AbstractInput[Action: Enum](ABC):
+class AbstractInput[Action: Enum](metaclass=ABCMeta):
     """Abstract base class for [`Input`] implementations.
 
     Inheriting from [`AbstractInput`] was chosen over `Protocol`,
@@ -12,13 +12,13 @@ class AbstractInput[Action: Enum](ABC):
 
     ```python
     handler: Input = Controller[MyAction]()
-    reveal_type(handler)  # type is: Input[MyAction]
+    reveal_type(handler)  # Revealed type: `Input[MyAction]`
     ```
 
     `Protocol` would have yielded `Input[Unknown]`.
 
     An **advantage** to using an **abstract base class**,
-    is partial default behaviour, like `get_vector`.
+    is partial default behaviour, like [`get_vector`].
     """
 
     @abstractmethod
