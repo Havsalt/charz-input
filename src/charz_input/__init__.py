@@ -6,7 +6,6 @@ Versatile input interfaces, for keyboard and console.
 
 Example
 -------
-
 ```python
 from enum import Enum, auto
 from charz_input import Input, Keyboard, Controller
