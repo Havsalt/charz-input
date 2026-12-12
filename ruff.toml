@@ -25,6 +25,7 @@ ignore = [
     "missing-copyright-notice",
     "missing-trailing-comma",  # Redundant, because of the default formatting
     "meta-class-abc-meta",  # Use the metaclass instead
+    "docstring-section-name-without-colon",  # Using reST style for `Example` subtitles
     # I like theese inline
     "raise-exception-with-message",
     "string-literal-in-exception",
