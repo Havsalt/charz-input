@@ -1,3 +1,15 @@
+## v0.2.0 (2026-12-12)
+
+### BREAKING CHANGE
+
+- changing dependency might collide with the original pygame package, if both are used in the same project
+
+### Fix
+
+- **lockfile**: update to reflect dependency upgrades
+- **typing,docs**: fix typing generics relations, and add docstring examples
+- **deps**: switch from pygame to pygame-ce
+
 ## v0.1.6 (2026-10-25)
 
 ### Fix

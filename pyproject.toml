@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "charz-input"
-version = "0.1.6"
+version = "0.2.0"
 description = "Versatile input interfaces, for keyboard and console"
 authors = [
     { name = "Havsalt", email = "77575424+Havsalt@users.noreply.github.com" }
