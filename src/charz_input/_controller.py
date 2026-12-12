@@ -59,7 +59,7 @@ class Controller[Action: Enum](AbstractInput[Action]):
     type Axis = int
     type ActionBinds[A: Enum] = Mapping[A, Controller.Button | Controller.Trigger]
 
-    #: Can be defined in subclass definition
+    #: Can be defined in subclass definition.
     default_action_binds: ActionBinds[Action]
 
     class Trigger:

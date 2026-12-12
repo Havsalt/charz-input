@@ -55,7 +55,7 @@ class Keyboard[Action: Enum](AbstractInput[Action]):
     type KeyCombination = str | list[ScanCode]
     type ActionBinds[A: Enum] = Mapping[A, Keyboard.Key | Keyboard.KeyCombination]
 
-    #: Can be defined in subclass definition
+    #: Can be defined in subclass definition.
     default_action_binds: ActionBinds[Action]
 
     def __init__(
