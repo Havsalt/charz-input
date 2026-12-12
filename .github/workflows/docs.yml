@@ -42,21 +42,21 @@ jobs:
       - name: Sync docs dependencies
         run: >-
           uv sync
-            --locked
-            --only-group docs
-            --python ${{ steps.setup-uv.outputs.python-version }}
+          --locked
+          --only-group docs
+          --python ${{ steps.setup-uv.outputs.python-version }}
 
       - name: Create markdown pages
         run: >-
           uv run docs/gen_ref_pages.py
-            --python ${{ steps.setup-uv.outputs.python-version }}
+          --python ${{ steps.setup-uv.outputs.python-version }}
 
       - name: Build using Zensical
         run: >-
           uv run zensical build
-            --clean
-            --config-file docs/zensical.toml
-            --python ${{ steps.setup-uv.outputs.python-version }}
+          --clean
+          --config-file docs/zensical.toml
+          --python ${{ steps.setup-uv.outputs.python-version }}
 
       - name: Configure GitHub Pages
         id: pages
